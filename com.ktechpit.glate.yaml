@@ -37,8 +37,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/keshavbhatt/glate-ng.git
-        tag: v4.6.0
-        commit: ccb2be2bf24db3de5aacefee8c3787d266c46f6d
+        tag: v4.6.1
+        commit: 93335e7d535f867c8eb5044f87e4bb31eac531bb
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
