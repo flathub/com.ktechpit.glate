@@ -34,11 +34,13 @@ modules:
       # Mozilla's translation engine for offline mode comes from the archives
       # below (third_party/translations) instead of a fetch at configure time.
       - -DGLATE_ENGINE_PREFETCHED=ON
+      # The same for CLD2, which finds the language of a text (third_party/cld2).
+      - -DGLATE_CLD2_PREFETCHED=ON
     sources:
       - type: git
         url: https://github.com/keshavbhatt/glate-ng.git
-        tag: v4.6.1
-        commit: 93335e7d535f867c8eb5044f87e4bb31eac531bb
+        tag: v4.7.0
+        commit: 5fae418a409bb1bd2020f1cccffffd8d578d2b55
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -78,3 +80,9 @@ modules:
         url: https://github.com/browsermt/simd_utils/archive/d0793d86aea9036a5bc77b9ca7791dff024168ca.tar.gz
         sha256: 829325e164ee2be5dffed51ccf8cc4b776edbb4269d174e79f6708fd89fca59f
         dest: third_party/translations/inference/marian-fork/src/3rd_party/simd_utils
+
+      # CLD2 at 84b58a5d7690, for Auto Detect offline.
+      - type: archive
+        url: https://github.com/CLD2Owners/cld2/archive/84b58a5d7690ebf05a91406f371ce00c3daf31c0.tar.gz
+        sha256: c62843912c4db36bc8cac9bd65143e5bcd2b8f73c04597db34b63e59c2d6de39
+        dest: third_party/cld2
